@@ -1,0 +1,2188 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جدول تناوبی عناصر - پریمیوم</title>
+    <style>
+        :root {
+            --bg-deep: #040b1a;
+            --bg-primary: #060f28;
+            --bg-secondary: #0a1838;
+            --bg-card: #0d1d45;
+            --blue-electric: #3b82f6;
+            --blue-glow: #4da8da;
+            --blue-bright: #60a5fa;
+            --gold: #c9a030;
+            --gold-light: #e2c04d;
+            --gold-pale: #f0d878;
+            --text-primary: #e8ecf4;
+            --text-secondary: #b0c0d8;
+            --text-muted: #7a8ba8;
+            --white-soft: #f0f4fa;
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-glow: rgba(59, 130, 246, 0.3);
+            --shadow-card: 0 8px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.04);
+            --shadow-glow: 0 0 30px rgba(59, 130, 246, 0.25), 0 0 80px rgba(59, 130, 246, 0.08);
+            --shadow-gold: 0 0 40px rgba(201, 160, 48, 0.2);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 22px;
+            --radius-xl: 30px;
+            --transition-smooth: 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+            --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            --font-arabic: 'Segoe UI', 'Tahoma', 'Geneva', 'Verdana', sans-serif;
+            --font-latin: 'Segoe UI', 'Candara', 'Optima', 'Trebuchet MS', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: #1e3a6e #040b1a;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040b1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #1e3a6e, #3b82f6, #1e3a6e);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #3b82f6, #60a5fa, #3b82f6);
+        }
+
+        body {
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            font-family: var(--font-arabic);
+            overflow-x: hidden;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            cursor: default;
+        }
+
+        /* === ANIMATED BACKGROUND === */
+        .bg-universe {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .bg-universe .star {
+            position: absolute;
+            border-radius: 50%;
+            background: white;
+            animation: twinkle var(--dur) ease-in-out infinite;
+            animation-delay: var(--delay);
+            opacity: 0;
+        }
+        @keyframes twinkle {
+            0%,
+            100% {
+                opacity: 0.15;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.9;
+                transform: scale(1.8);
+            }
+        }
+        .bg-universe .nebula {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.04;
+            animation: nebulaDrift 25s ease-in-out infinite;
+        }
+        .bg-universe .nebula:nth-child(1) {
+            width: 600px;
+            height: 600px;
+            background: #3b82f6;
+            top: -10%;
+            left: -15%;
+            animation-delay: 0s;
+        }
+        .bg-universe .nebula:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            background: #1d4ed8;
+            bottom: -10%;
+            right: -12%;
+            animation-delay: -8s;
+        }
+        .bg-universe .nebula:nth-child(3) {
+            width: 400px;
+            height: 400px;
+            background: #4da8da;
+            top: 50%;
+            left: 40%;
+            animation-delay: -16s;
+        }
+        @keyframes nebulaDrift {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(40px, -30px) scale(1.15);
+            }
+            50% {
+                transform: translate(-25px, 35px) scale(0.9);
+            }
+            75% {
+                transform: translate(30px, 20px) scale(1.1);
+            }
+        }
+
+        /* === FLOATING PARTICLES === */
+        .particles-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--blue-glow);
+            border-radius: 50%;
+            animation: floatUp var(--dur) linear infinite;
+            animation-delay: var(--delay);
+            opacity: 0;
+            box-shadow: 0 0 6px var(--blue-glow), 0 0 14px rgba(59, 130, 246, 0.4);
+        }
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0);
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-10vh) scale(2.5);
+            }
+        }
+
+        /* === MAIN WRAPPER === */
+        .main-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* === HERO SECTION === */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px 40px;
+            text-align: center;
+            position: relative;
+        }
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 22px;
+            border-radius: 50px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: var(--blue-bright);
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            animation: fadeInDown 0.8s ease-out;
+            backdrop-filter: blur(10px);
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero-title {
+            font-size: clamp(2.8rem, 6vw, 5.5rem);
+            font-weight: 900;
+            letter-spacing: -1px;
+            background: linear-gradient(180deg, #ffffff 0%, #c0d4f0 40%, #7aa8e0 70%, #4da8da 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            animation: fadeInDown 0.8s ease-out 0.15s both;
+            text-shadow: none;
+            filter: drop-shadow(0 0 30px rgba(59, 130, 246, 0.35));
+        }
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.4rem);
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+            animation: fadeInDown 0.8s ease-out 0.3s both;
+            margin-bottom: 8px;
+        }
+        .hero-divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 16px auto;
+            animation: fadeInDown 0.8s ease-out 0.4s both;
+            border-radius: 2px;
+        }
+        .hero-scroll-hint {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounceDown 2s ease-in-out infinite;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            z-index: 2;
+        }
+        .hero-scroll-hint .arrow {
+            display: block;
+            font-size: 1.6rem;
+            margin-top: 4px;
+            animation: arrowPulse 2s ease-in-out infinite;
+        }
+        @keyframes bounceDown {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(14px);
+            }
+        }
+        @keyframes arrowPulse {
+            0%,
+            100% {
+                opacity: 0.4;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* === PERIODIC TABLE CONTAINER === */
+        .table-section {
+            padding: 20px 10px 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .table-wrapper {
+            background: rgba(10, 24, 56, 0.7);
+            border-radius: var(--radius-xl);
+            padding: 30px 18px 30px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-card), var(--shadow-glow);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            overflow-x: auto;
+            position: relative;
+        }
+        .table-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: var(--radius-xl);
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.4), transparent 40%, transparent 60%, rgba(201, 160, 48, 0.3));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .table-title-mini {
+            text-align: center;
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        .periodic-grid {
+            display: grid;
+            grid-template-columns: repeat(18, 1fr);
+            grid-template-rows: repeat(9, auto);
+            gap: 3px;
+            min-width: 1050px;
+            position: relative;
+            z-index: 1;
+        }
+        .element-cell {
+            aspect-ratio: 1 / 1;
+            min-width: 44px;
+            min-height: 44px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition-bounce);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-family: var(--font-latin);
+            user-select: none;
+            z-index: 1;
+            background: rgba(13, 29, 69, 0.75);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+        .element-cell:hover {
+            transform: translateY(-6px) scale(1.12);
+            z-index: 20;
+            box-shadow: 0 16px 45px rgba(0, 0, 0, 0.6), 0 0 35px var(--glow-color, rgba(59, 130, 246, 0.5));
+            border-color: var(--glow-color, rgba(255, 255, 255, 0.4));
+        }
+        .element-cell .atomic-num {
+            font-size: 0.55rem;
+            opacity: 0.7;
+            letter-spacing: 0.5px;
+            line-height: 1;
+            color: var(--text-secondary);
+            transition: var(--transition-smooth);
+        }
+        .element-cell:hover .atomic-num {
+            opacity: 1;
+            color: #fff;
+        }
+        .element-cell .symbol {
+            font-size: clamp(0.85rem, 1.4vw, 1.3rem);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+            transition: var(--transition-smooth);
+            color: #fff;
+        }
+        .element-cell:hover .symbol {
+            text-shadow: 0 0 18px currentColor;
+        }
+        .element-cell .ename {
+            font-size: 0.45rem;
+            opacity: 0.55;
+            letter-spacing: 0.3px;
+            line-height: 1;
+            transition: var(--transition-smooth);
+            color: var(--text-muted);
+        }
+        .element-cell:hover .ename {
+            opacity: 0.9;
+            color: #ddd;
+        }
+        .element-cell.empty-cell {
+            background: transparent;
+            border: none;
+            cursor: default;
+            pointer-events: none;
+            backdrop-filter: none;
+        }
+        .element-cell.empty-cell:hover {
+            transform: none;
+            box-shadow: none;
+        }
+        /* category colors */
+        .cat-alkali {
+            --glow-color: rgba(255, 107, 107, 0.5);
+            border-left: 2px solid #ff6b6b;
+            background: rgba(40, 15, 20, 0.8);
+        }
+        .cat-alkaline {
+            --glow-color: rgba(255, 165, 80, 0.5);
+            border-left: 2px solid #ffa550;
+            background: rgba(40, 20, 10, 0.8);
+        }
+        .cat-transition {
+            --glow-color: rgba(59, 130, 246, 0.55);
+            border-left: 2px solid #4b8cf5;
+            background: rgba(10, 22, 50, 0.8);
+        }
+        .cat-post-transition {
+            --glow-color: rgba(80, 200, 180, 0.5);
+            border-left: 2px solid #50c8b4;
+            background: rgba(8, 35, 32, 0.8);
+        }
+        .cat-metalloid {
+            --glow-color: rgba(120, 200, 100, 0.5);
+            border-left: 2px solid #78c864;
+            background: rgba(15, 35, 12, 0.8);
+        }
+        .cat-nonmetal {
+            --glow-color: rgba(140, 210, 100, 0.45);
+            border-left: 2px solid #8cd264;
+            background: rgba(18, 30, 10, 0.8);
+        }
+        .cat-halogen {
+            --glow-color: rgba(255, 200, 60, 0.5);
+            border-left: 2px solid #ffc83c;
+            background: rgba(40, 30, 5, 0.8);
+        }
+        .cat-noble-gas {
+            --glow-color: rgba(170, 130, 240, 0.55);
+            border-left: 2px solid #aa82f0;
+            background: rgba(25, 15, 45, 0.8);
+        }
+        .cat-lanthanide {
+            --glow-color: rgba(240, 140, 180, 0.5);
+            border-left: 2px solid #f08cb4;
+            background: rgba(35, 12, 25, 0.8);
+        }
+        .cat-actinide {
+            --glow-color: rgba(220, 90, 120, 0.5);
+            border-left: 2px solid #dc5a78;
+            background: rgba(38, 10, 18, 0.8);
+        }
+
+        /* === DETAILS SECTION === */
+        .details-section {
+            padding: 50px 20px 80px;
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .details-section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+        .details-section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 45px;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 18px;
+        }
+        .detail-card {
+            background: rgba(13, 29, 69, 0.6);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 24px 20px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            opacity: 0;
+            transform: translateY(50px);
+            will-change: transform, opacity;
+        }
+        .detail-card.revealed {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.7s cubic-bezier(0.25, 0.1, 0.25, 1),
+                transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+        .detail-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, var(--card-glow, rgba(59, 130, 246, 0.06)) 0%, transparent 70%);
+            pointer-events: none;
+            transition: var(--transition-smooth);
+        }
+        .detail-card:hover {
+            border-color: var(--border-glow);
+            box-shadow: var(--shadow-glow);
+            transform: translateY(-6px);
+        }
+        .detail-card:hover::before {
+            opacity: 1.5;
+        }
+        .detail-card-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        .detail-card-symbol-big {
+            font-size: 3rem;
+            font-weight: 900;
+            font-family: var(--font-latin);
+            letter-spacing: -2px;
+            line-height: 1;
+            background: linear-gradient(135deg, #fff 30%, #a0c8f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 14px rgba(150, 200, 255, 0.5));
+        }
+        .detail-card-info {
+            flex: 1;
+        }
+        .detail-card-num {
+            font-size: 0.75rem;
+            color: var(--blue-bright);
+            letter-spacing: 2px;
+        }
+        .detail-card-name-fa {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        .detail-card-name-en {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-family: var(--font-latin);
+            letter-spacing: 0.5px;
+        }
+        .detail-card-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 12px;
+        }
+        .detail-card-meta {
+            display: flex;
+            gap: 16px;
+            margin-top: 10px;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+        .detail-card-meta span {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* === FOOTER === */
+        .footer-premium {
+            text-align: center;
+            padding: 50px 20px 40px;
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 20px;
+        }
+        .footer-glow-line {
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--blue-glow), var(--gold), var(--blue-glow), transparent);
+            margin: 0 auto 20px;
+            border-radius: 2px;
+        }
+        .footer-text {
+            font-size: 1rem;
+            letter-spacing: 5px;
+            font-weight: 300;
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+        }
+        .footer-text .brand {
+            background: linear-gradient(135deg, #60a5fa, #c9a030, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            letter-spacing: 3px;
+            font-size: 1.2rem;
+            animation: brandShimmer 3s ease-in-out infinite;
+        }
+        @keyframes brandShimmer {
+            0%,
+            100% {
+                filter: brightness(1);
+            }
+            50% {
+                filter: brightness(1.6);
+            }
+        }
+        .footer-sub {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            margin-top: 6px;
+            opacity: 0.6;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .periodic-grid {
+                gap: 1.5px;
+                min-width: 800px;
+            }
+            .element-cell {
+                min-width: 32px;
+                min-height: 32px;
+                border-radius: 4px;
+            }
+            .element-cell .symbol {
+                font-size: 0.7rem;
+            }
+            .element-cell .atomic-num {
+                font-size: 0.4rem;
+            }
+            .element-cell .ename {
+                font-size: 0.35rem;
+            }
+            .table-wrapper {
+                padding: 14px 6px 14px;
+                border-radius: var(--radius-md);
+            }
+            .details-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 10px;
+            }
+            .detail-card {
+                padding: 16px 14px;
+            }
+            .detail-card-symbol-big {
+                font-size: 2.2rem;
+            }
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Universe -->
+    <div class="bg-universe" id="bgUniverse"></div>
+
+    <!-- Floating Particles -->
+    <div class="particles-container" id="particlesContainer"></div>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+        <!-- Hero -->
+        <section class="hero-section">
+            <div class="hero-badge">✦ PREMIUM COLLECTION ✦</div>
+            <h1 class="hero-title">جدول تناوبی عناصر</h1>
+            <p class="hero-subtitle">THE PERIODIC TABLE OF ELEMENTS</p>
+            <div class="hero-divider"></div>
+            <p style="color:var(--text-muted);font-size:0.9rem;letter-spacing:1px;animation:fadeInDown 0.8s ease-out 0.5s both;">
+                اسکرول کنید تا جزئیات شگفت‌انگیز هر عنصر را کشف کنید
+            </p>
+            <div class="hero-scroll-hint" onclick="document.querySelector('.table-section').scrollIntoView({behavior:'smooth'})">
+                <span>اسکرول</span>
+                <span class="arrow">⌄</span>
+            </div>
+        </section>
+
+        <!-- Periodic Table -->
+        <section class="table-section" id="tableSection">
+            <div class="table-wrapper">
+                <p class="table-title-mini">✦ جدول تناوبی کامل ✦</p>
+                <div class="periodic-grid" id="periodicGrid"></div>
+            </div>
+        </section>
+
+        <!-- Details Cards -->
+        <section class="details-section" id="detailsSection">
+            <h2 class="details-section-title">⚛️ جزئیات عناصر</h2>
+            <p class="details-section-subtitle">هر عنصر، داستانی شگفت‌انگیز دارد</p>
+            <div class="details-grid" id="detailsGrid"></div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer-premium">
+            <div class="footer-glow-line"></div>
+            <p class="footer-text">POWERED BY <span class="brand">KHORAM TV</span></p>
+            <p class="footer-sub">© 2026 — ALL RIGHTS RESERVED</p>
+        </footer>
+    </div>
+
+    <script>
+        // ============ ELEMENT DATA ============
+        const elementsData = [{
+            num: 1,
+            sym: 'H',
+            nameFa: 'هیدروژن',
+            nameEn: 'Hydrogen',
+            mass: '1.008',
+            cat: 'nonmetal',
+            row: 1,
+            col: 1,
+            descFa: 'سبک‌ترین و فراوان‌ترین عنصر جهان. سوخت ستارگان و پایهٔ آب. هیدروژن آیندهٔ انرژی پاک است.',
+            catFa: 'غیرفلز'
+        }, {
+            num: 2,
+            sym: 'He',
+            nameFa: 'هلیوم',
+            nameEn: 'Helium',
+            mass: '4.0026',
+            cat: 'noble-gas',
+            row: 1,
+            col: 18,
+            descFa: 'گازی نجیب و بی‌اثر که صدای شما را زیر و بم می‌کند. دومین عنصر فراوان کیهان.',
+            catFa: 'گاز نجیب'
+        }, {
+            num: 3,
+            sym: 'Li',
+            nameFa: 'لیتیوم',
+            nameEn: 'Lithium',
+            mass: '6.94',
+            cat: 'alkali',
+            row: 2,
+            col: 1,
+            descFa: 'فلزی نرم و نقره‌ای، کلید باتری‌های مدرن. از تلفن همراه تا خودروهای الکتریکی.',
+            catFa: 'فلز قلیایی'
+        }, {
+            num: 4,
+            sym: 'Be',
+            nameFa: 'بریلیوم',
+            nameEn: 'Beryllium',
+            mass: '9.0122',
+            cat: 'alkaline',
+            row: 2,
+            col: 2,
+            descFa: 'فلزی سبک و سخت با نقطه ذوب بالا. در ابزارهای دقیق و پنجره‌های اشعه ایکس کاربرد دارد.',
+            catFa: 'فلز قلیایی خاکی'
+        }, {
+            num: 5,
+            sym: 'B',
+            nameFa: 'بور',
+            nameEn: 'Boron',
+            mass: '10.81',
+            cat: 'metalloid',
+            row: 2,
+            col: 13,
+            descFa: 'شبه‌فلزی سخت که در شیشه‌های مقاوم و مواد منفجره سبز رنگ دیده می‌شود.',
+            catFa: 'شبه‌فلز'
+        }, {
+            num: 6,
+            sym: 'C',
+            nameFa: 'کربن',
+            nameEn: 'Carbon',
+            mass: '12.011',
+            cat: 'nonmetal',
+            row: 2,
+            col: 14,
+            descFa: 'اساس حیات روی زمین. از الماس درخشان تا گرافیت نرم، همه کربن هستند.',
+            catFa: 'غیرفلز'
+        }, {
+            num: 7,
+            sym: 'N',
+            nameFa: 'نیتروژن',
+            nameEn: 'Nitrogen',
+            mass: '14.007',
+            cat: 'nonmetal',
+            row: 2,
+            col: 15,
+            descFa: '۷۸٪ هوای تنفسی ما را تشکیل می‌دهد. عنصری حیاتی برای پروتئین‌ها و DNA.',
+            catFa: 'غیرفلز'
+        }, {
+            num: 8,
+            sym: 'O',
+            nameFa: 'اکسیژن',
+            nameEn: 'Oxygen',
+            mass: '15.999',
+            cat: 'nonmetal',
+            row: 2,
+            col: 16,
+            descFa: 'نفس زندگی. بدون آن حیات ممکن نیست. فراوان‌ترین عنصر در پوستهٔ زمین.',
+            catFa: 'غیرفلز'
+        }, {
+            num: 9,
+            sym: 'F',
+            nameFa: 'فلوئور',
+            nameEn: 'Fluorine',
+            mass: '18.998',
+            cat: 'halogen',
+            row: 2,
+            col: 17,
+            descFa: 'فعال‌ترین عنصر جدول. واکنش‌پذیری فوق‌العاده بالا و کاربرد در خمیردندان.',
+            catFa: 'هالوژن'
+        }, {
+            num: 10,
+            sym: 'Ne',
+            nameFa: 'نئون',
+            nameEn: 'Neon',
+            mass: '20.180',
+            cat: 'noble-gas',
+            row: 2,
+            col: 18,
+            descFa: 'گاز نجیبی که تابلوهای تبلیغاتی را روشن می‌کند. نور قرمز-نارنجی خیره‌کننده.',
+            catFa: 'گاز نجیب'
+        }, {
+            num: 11,
+            sym: 'Na',
+            nameFa: 'سدیم',
+            nameEn: 'Sodium',
+            mass: '22.990',
+            cat: 'alkali',
+            row: 3,
+            col: 1,
+            descFa: 'فلزی نرم که با آب واکنش انفجاری می‌دهد. در نمک طعام، همراه کلر است.',
+            catFa: 'فلز قلیایی'
+        }, {
+            num: 12,
+            sym: 'Mg',
+            nameFa: 'منیزیم',
+            nameEn: 'Magnesium',
+            mass: '24.305',
+            cat: 'alkaline',
+            row: 3,
+            col: 2,
+            descFa: 'فلزی سبک که با شعلهٔ سفید خیره‌کننده می‌سوزد. در آلیاژهای هواپیما کاربرد دارد.',
+            catFa: 'فلز قلیایی خاکی'
+        }, {
+            num: 13,
+            sym: 'Al',
+            nameFa: 'آلومینیوم',
+            nameEn: 'Aluminium',
+            mass: '26.982',
+            cat: 'post-transition',
+            row: 3,
+            col: 13,
+            descFa: 'فلزی سبک، مقاوم و فراوان. از قوطی نوشابه تا بدنهٔ هواپیما، همه جا هست.',
+            catFa: 'فلز پس‌واسطه'
+        }, {
+            num: 14,
+            sym: 'Si',
+            nameFa: 'سیلیکون',
+            nameEn: 'Silicon',
+            mass: '28.085',
+            cat: 'metalloid',
+            row: 3,
+            col: 14,
+            descFa: 'قلب تپندهٔ دنیای دیجیتال. تراشه‌های کامپیوتری از این شبه‌فلز ساخته می‌شوند.',
+            catFa: 'شبه‌فلز'
+        }, {
+            num: 15,
+            sym: 'P',
+            nameFa: 'فسفر',
+            nameEn: 'Phosphorus',
+            mass: '30.974',
+            cat: 'nonmetal',
+            row: 3,
+            col: 15,
+            descFa: 'عنصری که در تاریکی می‌درخشد. برای استخوان‌ها، DNA و کبریت ضروری است.',
+            catFa: 'غیرفلز'
+        }, {
+            num: 16,
+            sym: 'S',
+            nameFa: 'گوگرد',
+            nameEn: 'Sulfur',
+            mass: '32.06',
+            cat: 'nonmetal',
+            row: 3,
+            col: 16,
+            descFa: 'زرد و بدبو اما ضروری. در باروت، کود شیمیایی و آتشفشان‌ها یافت می‌شود.',
+            catFa: 'غیرفلز'
+        }, {
+            num: 17,
+            sym: 'Cl',
+            nameFa: 'کلر',
+            nameEn: 'Chlorine',
+            mass: '35.45',
+            cat: 'halogen',
+            row: 3,
+            col: 17,
+            descFa: 'گازی سبز-زرد با بوی تند. ضدعفونی‌کنندهٔ قوی آب استخرها و تصفیه آب.',
+            catFa: 'هالوژن'
+        }, {
+            num: 18,
+            sym: 'Ar',
+            nameFa: 'آرگون',
+            nameEn: 'Argon',
+            mass: '39.948',
+            cat: 'noble-gas',
+            row: 3,
+            col: 18,
+            descFa: 'فراوان‌ترین گاز نجیب در جو زمین. در جوشکاری و لامپ‌های کم‌مصرف کاربرد دارد.',
+            catFa: 'گاز نجیب'
+        }, {
+            num: 19,
+            sym: 'K',
+            nameFa: 'پتاسیم',
+            nameEn: 'Potassium',
+            mass: '39.098',
+            cat: 'alkali',
+            row: 4,
+            col: 1,
+            descFa: 'فلزی نرم که در آب شعله‌ور می‌شود. برای عملکرد قلب و عضلات حیاتی است.',
+            catFa: 'فلز قلیایی'
+        }, {
+            num: 20,
+            sym: 'Ca',
+            nameFa: 'کلسیم',
+            nameEn: 'Calcium',
+            mass: '40.078',
+            cat: 'alkaline',
+            row: 4,
+            col: 2,
+            descFa: 'سازندهٔ استخوان‌ها و دندان‌ها. در سیمان، سنگ آهک و صدف‌ها فراوان است.',
+            catFa: 'فلز قلیایی خاکی'
+        }, {
+            num: 21,
+            sym: 'Sc',
+            nameFa: 'اسکاندیم',
+            nameEn: 'Scandium',
+            mass: '44.956',
+            cat: 'transition',
+            row: 4,
+            col: 3,
+            descFa: 'فلزی کمیاب با کاربرد در آلیاژهای هوافضا و تجهیزات ورزشی پیشرفته.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 22,
+            sym: 'Ti',
+            nameFa: 'تیتانیوم',
+            nameEn: 'Titanium',
+            mass: '47.867',
+            cat: 'transition',
+            row: 4,
+            col: 4,
+            descFa: 'به استحکام فولاد و سبکی آلومینیوم. در ایمپلنت‌های پزشکی و جواهرات لوکس.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 23,
+            sym: 'V',
+            nameFa: 'وانادیوم',
+            nameEn: 'Vanadium',
+            mass: '50.942',
+            cat: 'transition',
+            row: 4,
+            col: 5,
+            descFa: 'فلزی که فولاد را مستحکم‌تر می‌کند. ترکیبات آن رنگ‌های زیبایی می‌سازند.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 24,
+            sym: 'Cr',
+            nameFa: 'کروم',
+            nameEn: 'Chromium',
+            mass: '51.996',
+            cat: 'transition',
+            row: 4,
+            col: 6,
+            descFa: 'درخشش بی‌نظیر و مقاومت در برابر زنگ‌زدگی. روکش شیرآلات و سپر خودروها.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 25,
+            sym: 'Mn',
+            nameFa: 'منگنز',
+            nameEn: 'Manganese',
+            mass: '54.938',
+            cat: 'transition',
+            row: 4,
+            col: 7,
+            descFa: 'عنصری ضروری برای فولادسازی. در بدن انسان به عنوان ماده مغذی کمیاب عمل می‌کند.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 26,
+            sym: 'Fe',
+            nameFa: 'آهن',
+            nameEn: 'Iron',
+            mass: '55.845',
+            cat: 'transition',
+            row: 4,
+            col: 8,
+            descFa: 'فلز زندگی. هستهٔ زمین از آهن است و هموگلوبین خون ما آن را حمل می‌کند.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 27,
+            sym: 'Co',
+            nameFa: 'کبالت',
+            nameEn: 'Cobalt',
+            mass: '58.933',
+            cat: 'transition',
+            row: 4,
+            col: 9,
+            descFa: 'فلزی آبی‌رنگ با خاصیت مغناطیسی. در باتری‌های لیتیومی و رنگدانه‌ها کاربرد دارد.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 28,
+            sym: 'Ni',
+            nameFa: 'نیکل',
+            nameEn: 'Nickel',
+            mass: '58.693',
+            cat: 'transition',
+            row: 4,
+            col: 10,
+            descFa: 'مقاوم در برابر خوردگی. در سکه‌ها، باتری‌ها و فولاد ضدزنگ استفاده می‌شود.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 29,
+            sym: 'Cu',
+            nameFa: 'مس',
+            nameEn: 'Copper',
+            mass: '63.546',
+            cat: 'transition',
+            row: 4,
+            col: 11,
+            descFa: 'رسانای برتر الکتریسیته. از سیم‌کشی ساختمان تا مجسمهٔ آزادی، همه جا هست.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 30,
+            sym: 'Zn',
+            nameFa: 'روی',
+            nameEn: 'Zinc',
+            mass: '65.38',
+            cat: 'transition',
+            row: 4,
+            col: 12,
+            descFa: 'محافظ فولاد در برابر زنگ‌زدگی (گالوانیزه). برای سیستم ایمنی بدن ضروری است.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 31,
+            sym: 'Ga',
+            nameFa: 'گالیوم',
+            nameEn: 'Gallium',
+            mass: '69.723',
+            cat: 'post-transition',
+            row: 4,
+            col: 13,
+            descFa: 'فلزی که در دستان شما ذوب می‌شود! نقطه ذوب فقط ۲۹.۸ درجه سانتی‌گراد.',
+            catFa: 'فلز پس‌واسطه'
+        }, {
+            num: 32,
+            sym: 'Ge',
+            nameFa: 'ژرمانیوم',
+            nameEn: 'Germanium',
+            mass: '72.630',
+            cat: 'metalloid',
+            row: 4,
+            col: 14,
+            descFa: 'نیمه‌رسانایی ارزشمند در فیبر نوری و الکترونیک مادون قرمز.',
+            catFa: 'شبه‌فلز'
+        }, {
+            num: 33,
+            sym: 'As',
+            nameFa: 'آرسنیک',
+            nameEn: 'Arsenic',
+            mass: '74.922',
+            cat: 'metalloid',
+            row: 4,
+            col: 15,
+            descFa: 'سمّی مشهور اما با کاربرد در صنعت نیمه‌رساناها و آلیاژهای ویژه.',
+            catFa: 'شبه‌فلز'
+        }, {
+            num: 34,
+            sym: 'Se',
+            nameFa: 'سلنیوم',
+            nameEn: 'Selenium',
+            mass: '78.971',
+            cat: 'nonmetal',
+            row: 4,
+            col: 16,
+            descFa: 'عنصری کمیاب و ضروری برای سلامتی. خاصیت آنتی‌اکسیدانی قوی دارد.',
+            catFa: 'غیرفلز'
+        }, {
+            num: 35,
+            sym: 'Br',
+            nameFa: 'برم',
+            nameEn: 'Bromine',
+            mass: '79.904',
+            cat: 'halogen',
+            row: 4,
+            col: 17,
+            descFa: 'تنها عنصر مایع غیرفلزی در دمای اتاق. مایعی قرمز-قهوه‌ای با بوی تند.',
+            catFa: 'هالوژن'
+        }, {
+            num: 36,
+            sym: 'Kr',
+            nameFa: 'کریپتون',
+            nameEn: 'Krypton',
+            mass: '83.798',
+            cat: 'noble-gas',
+            row: 4,
+            col: 18,
+            descFa: 'گازی نجیب که در لامپ‌های فلاش عکاسی و پنجره‌های عایق کاربرد دارد.',
+            catFa: 'گاز نجیب'
+        }, {
+            num: 37,
+            sym: 'Rb',
+            nameFa: 'روبیدیوم',
+            nameEn: 'Rubidium',
+            mass: '85.468',
+            cat: 'alkali',
+            row: 5,
+            col: 1,
+            descFa: 'فلزی قلیایی و بسیار واکنش‌پذیر. در ساعت‌های اتمی فوق دقیق استفاده می‌شود.',
+            catFa: 'فلز قلیایی'
+        }, {
+            num: 38,
+            sym: 'Sr',
+            nameFa: 'استرانسیم',
+            nameEn: 'Strontium',
+            mass: '87.62',
+            cat: 'alkaline',
+            row: 5,
+            col: 2,
+            descFa: 'نمک‌های آن رنگ قرمز زیبایی به آتش‌بازی می‌دهند. در استخوان‌سازی هم نقش دارد.',
+            catFa: 'فلز قلیایی خاکی'
+        }, {
+            num: 39,
+            sym: 'Y',
+            nameFa: 'ایتریوم',
+            nameEn: 'Yttrium',
+            mass: '88.906',
+            cat: 'transition',
+            row: 5,
+            col: 3,
+            descFa: 'در فسفرهای قرمز LED و لیزرهای پزشکی کاربرد دارد. عنصری از خانواده خاک‌های کمیاب.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 40,
+            sym: 'Zr',
+            nameFa: 'زیرکونیوم',
+            nameEn: 'Zirconium',
+            mass: '91.224',
+            cat: 'transition',
+            row: 5,
+            col: 4,
+            descFa: 'مقاوم در برابر حرارت و خوردگی. در راکتورهای هسته‌ای و تاج‌های دندانپزشکی.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 41,
+            sym: 'Nb',
+            nameFa: 'نیوبیوم',
+            nameEn: 'Niobium',
+            mass: '92.906',
+            cat: 'transition',
+            row: 5,
+            col: 5,
+            descFa: 'در آلیاژهای فولاد و آهنرباهای ابررسانا برای شتاب‌دهنده‌های ذرات کاربرد دارد.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 42,
+            sym: 'Mo',
+            nameFa: 'مولیبدن',
+            nameEn: 'Molybdenum',
+            mass: '95.95',
+            cat: 'transition',
+            row: 5,
+            col: 6,
+            descFa: 'فلزی با نقطه ذوب بسیار بالا. در فولادهای مقاوم و آنزیم‌های بدن یافت می‌شود.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 43,
+            sym: 'Tc',
+            nameFa: 'تکنسیوم',
+            nameEn: 'Technetium',
+            mass: '[98]',
+            cat: 'transition',
+            row: 5,
+            col: 7,
+            descFa: 'اولین عنصر مصنوعی بشر. در پزشکی هسته‌ای برای تصویربرداری تشخیصی کاربرد دارد.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 44,
+            sym: 'Ru',
+            nameFa: 'روتنیوم',
+            nameEn: 'Ruthenium',
+            mass: '101.07',
+            cat: 'transition',
+            row: 5,
+            col: 8,
+            descFa: 'فلزی سخت از گروه پلاتین. در کاتالیزورها و چیپ‌های حافظه کاربرد دارد.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 45,
+            sym: 'Rh',
+            nameFa: 'رودیوم',
+            nameEn: 'Rhodium',
+            mass: '102.91',
+            cat: 'transition',
+            row: 5,
+            col: 9,
+            descFa: 'یکی از گران‌ترین فلزات جهان. برای روکش جواهرات و کاتالیزور اگزوز خودرو.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 46,
+            sym: 'Pd',
+            nameFa: 'پالادیوم',
+            nameEn: 'Palladium',
+            mass: '106.42',
+            cat: 'transition',
+            row: 5,
+            col: 10,
+            descFa: 'فلزی گران‌بها از خانواده پلاتین. جذب هیدروژن فوق‌العاده‌ای دارد.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 47,
+            sym: 'Ag',
+            nameFa: 'نقره',
+            nameEn: 'Silver',
+            mass: '107.87',
+            cat: 'transition',
+            row: 5,
+            col: 11,
+            descFa: 'بهترین رسانای الکتریکی در میان فلزات. از جواهرات تا آینه‌های دقیق.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 48,
+            sym: 'Cd',
+            nameFa: 'کادمیوم',
+            nameEn: 'Cadmium',
+            mass: '112.41',
+            cat: 'transition',
+            row: 5,
+            col: 12,
+            descFa: 'فلزی سمی با رنگدانه‌های زرد و قرمز درخشان. در باتری‌های قابل شارژ کاربرد دارد.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 49,
+            sym: 'In',
+            nameFa: 'ایندیوم',
+            nameEn: 'Indium',
+            mass: '114.82',
+            cat: 'post-transition',
+            row: 5,
+            col: 13,
+            descFa: 'فلزی نرم که در صفحه‌های لمسی و نمایشگرهای کریستال مایع حیاتی است.',
+            catFa: 'فلز پس‌واسطه'
+        }, {
+            num: 50,
+            sym: 'Sn',
+            nameFa: 'قلع',
+            nameEn: 'Tin',
+            mass: '118.71',
+            cat: 'post-transition',
+            row: 5,
+            col: 14,
+            descFa: 'فلزی باستانی برای ساخت برنز. امروزه در لحیم‌کاری و قوطی‌های فلزی کاربرد دارد.',
+            catFa: 'فلز پس‌واسطه'
+        }, {
+            num: 51,
+            sym: 'Sb',
+            nameFa: 'آنتیموان',
+            nameEn: 'Antimony',
+            mass: '121.76',
+            cat: 'metalloid',
+            row: 5,
+            col: 15,
+            descFa: 'شبه‌فلزی که در بازدارنده‌های شعله و لوازم آرایشی باستانی مصر کاربرد داشته است.',
+            catFa: 'شبه‌فلز'
+        }, {
+            num: 52,
+            sym: 'Te',
+            nameFa: 'تلوریوم',
+            nameEn: 'Tellurium',
+            mass: '127.60',
+            cat: 'metalloid',
+            row: 5,
+            col: 16,
+            descFa: 'شبه‌فلزی کمیاب با درخشش نقره‌ای. در پنل‌های خورشیدی پیشرفته کاربرد دارد.',
+            catFa: 'شبه‌فلز'
+        }, {
+            num: 53,
+            sym: 'I',
+            nameFa: 'ید',
+            nameEn: 'Iodine',
+            mass: '126.90',
+            cat: 'halogen',
+            row: 5,
+            col: 17,
+            descFa: 'عنصری ضروری برای غده تیروئید. بخارات بنفش زیبایی تولید می‌کند.',
+            catFa: 'هالوژن'
+        }, {
+            num: 54,
+            sym: 'Xe',
+            nameFa: 'زنون',
+            nameEn: 'Xenon',
+            mass: '131.29',
+            cat: 'noble-gas',
+            row: 5,
+            col: 18,
+            descFa: 'گازی نجیب با نور سفید-آبی خیره‌کننده. در چراغ‌های جلوی خودروهای لوکس.',
+            catFa: 'گاز نجیب'
+        }, {
+            num: 55,
+            sym: 'Cs',
+            nameFa: 'سزیم',
+            nameEn: 'Cesium',
+            mass: '132.91',
+            cat: 'alkali',
+            row: 6,
+            col: 1,
+            descFa: 'فعال‌ترین فلز قلیایی پایدار. استاندارد طلایی ساعت‌های اتمی جهان.',
+            catFa: 'فلز قلیایی'
+        }, {
+            num: 56,
+            sym: 'Ba',
+            nameFa: 'باریم',
+            nameEn: 'Barium',
+            mass: '137.33',
+            cat: 'alkaline',
+            row: 6,
+            col: 2,
+            descFa: 'در آتش‌بازی رنگ سبز می‌دهد. در تصویربرداری پزشکی دستگاه گوارش کاربرد دارد.',
+            catFa: 'فلز قلیایی خاکی'
+        }, {
+            num: 57,
+            sym: 'La',
+            nameFa: 'لانتان',
+            nameEn: 'Lanthanum',
+            mass: '138.91',
+            cat: 'lanthanide',
+            row: 8,
+            col: 3,
+            descFa: 'اولین عنصر از سری لانتانیدها. در لنز دوربین‌های حرفه‌ای و باتری‌ها کاربرد دارد.',
+            catFa: 'لانتانید'
+        }, {
+            num: 58,
+            sym: 'Ce',
+            nameFa: 'سریم',
+            nameEn: 'Cerium',
+            mass: '140.12',
+            cat: 'lanthanide',
+            row: 8,
+            col: 4,
+            descFa: 'فراوان‌ترین عنصر خاک کمیاب. در فندک‌ها و کاتالیزورهای صنعتی استفاده می‌شود.',
+            catFa: 'لانتانید'
+        }, {
+            num: 59,
+            sym: 'Pr',
+            nameFa: 'پرازئودیمیوم',
+            nameEn: 'Praseodymium',
+            mass: '140.91',
+            cat: 'lanthanide',
+            row: 8,
+            col: 5,
+            descFa: 'رنگ زرد-سبز زیبایی به شیشه می‌دهد. در عینک‌های جوشکاری کاربرد دارد.',
+            catFa: 'لانتانید'
+        }, {
+            num: 60,
+            sym: 'Nd',
+            nameFa: 'نئودیمیوم',
+            nameEn: 'Neodymium',
+            mass: '144.24',
+            cat: 'lanthanide',
+            row: 8,
+            col: 6,
+            descFa: 'قوی‌ترین آهنرباهای دائمی جهان از این عنصر ساخته می‌شوند.',
+            catFa: 'لانتانید'
+        }, {
+            num: 61,
+            sym: 'Pm',
+            nameFa: 'پرومتیوم',
+            nameEn: 'Promethium',
+            mass: '[145]',
+            cat: 'lanthanide',
+            row: 8,
+            col: 7,
+            descFa: 'عنصری رادیواکتیو و بسیار کمیاب. در باتری‌های هسته‌ای فضاپیماها کاربرد دارد.',
+            catFa: 'لانتانید'
+        }, {
+            num: 62,
+            sym: 'Sm',
+            nameFa: 'ساماریوم',
+            nameEn: 'Samarium',
+            mass: '150.36',
+            cat: 'lanthanide',
+            row: 8,
+            col: 8,
+            descFa: 'در آهنرباهای مقاوم در برابر حرارت و درمان سرطان استخوان کاربرد دارد.',
+            catFa: 'لانتانید'
+        }, {
+            num: 63,
+            sym: 'Eu',
+            nameFa: 'یوروپیوم',
+            nameEn: 'Europium',
+            mass: '151.96',
+            cat: 'lanthanide',
+            row: 8,
+            col: 9,
+            descFa: 'فسفر قرمز درخشان در تلویزیون‌های قدیمی و اسکناس‌های یورو برای امنیت.',
+            catFa: 'لانتانید'
+        }, {
+            num: 64,
+            sym: 'Gd',
+            nameFa: 'گادولینیوم',
+            nameEn: 'Gadolinium',
+            mass: '157.25',
+            cat: 'lanthanide',
+            row: 8,
+            col: 10,
+            descFa: 'در MRI پزشکی به عنوان ماده حاجب و در یخچال‌های مغناطیسی کاربرد دارد.',
+            catFa: 'لانتانید'
+        }, {
+            num: 65,
+            sym: 'Tb',
+            nameFa: 'تربیوم',
+            nameEn: 'Terbium',
+            mass: '158.93',
+            cat: 'lanthanide',
+            row: 8,
+            col: 11,
+            descFa: 'فسفر سبز در نمایشگرها و لامپ‌های کم‌مصرف. عنصری از خانواده خاک‌های کمیاب.',
+            catFa: 'لانتانید'
+        }, {
+            num: 66,
+            sym: 'Dy',
+            nameFa: 'دیسپروزیوم',
+            nameEn: 'Dysprosium',
+            mass: '162.50',
+            cat: 'lanthanide',
+            row: 8,
+            col: 12,
+            descFa: 'در آهنرباهای پرقدرت توربین‌های بادی و خودروهای برقی حیاتی است.',
+            catFa: 'لانتانید'
+        }, {
+            num: 67,
+            sym: 'Ho',
+            nameFa: 'هولمیوم',
+            nameEn: 'Holmium',
+            mass: '164.93',
+            cat: 'lanthanide',
+            row: 8,
+            col: 13,
+            descFa: 'بالاترین قدرت مغناطیسی را در میان عناصر طبیعی دارد. در لیزرهای پزشکی کاربرد دارد.',
+            catFa: 'لانتانید'
+        }, {
+            num: 68,
+            sym: 'Er',
+            nameFa: 'اربیوم',
+            nameEn: 'Erbium',
+            mass: '167.26',
+            cat: 'lanthanide',
+            row: 8,
+            col: 14,
+            descFa: 'رنگ صورتی زیبا به شیشه می‌دهد. در تقویت‌کننده‌های فیبر نوری کاربرد دارد.',
+            catFa: 'لانتانید'
+        }, {
+            num: 69,
+            sym: 'Tm',
+            nameFa: 'تولیوم',
+            nameEn: 'Thulium',
+            mass: '168.93',
+            cat: 'lanthanide',
+            row: 8,
+            col: 15,
+            descFa: 'کمیاب‌ترین عنصر از خانواده لانتانیدها. در لیزرهای قابل حمل پزشکی کاربرد دارد.',
+            catFa: 'لانتانید'
+        }, {
+            num: 70,
+            sym: 'Yb',
+            nameFa: 'ایتربیوم',
+            nameEn: 'Ytterbium',
+            mass: '173.05',
+            cat: 'lanthanide',
+            row: 8,
+            col: 16,
+            descFa: 'در ساعت‌های اتمی پیشرفته و به عنوان ماده دوپینگ لیزرهای صنعتی کاربرد دارد.',
+            catFa: 'لانتانید'
+        }, {
+            num: 71,
+            sym: 'Lu',
+            nameFa: 'لوتسیوم',
+            nameEn: 'Lutetium',
+            mass: '174.97',
+            cat: 'lanthanide',
+            row: 8,
+            col: 17,
+            descFa: 'آخرین عنصر سری لانتانیدها. در PET اسکن پزشکی و کاتالیزورهای پالایش نفت.',
+            catFa: 'لانتانید'
+        }, {
+            num: 72,
+            sym: 'Hf',
+            nameFa: 'هافنیوم',
+            nameEn: 'Hafnium',
+            mass: '178.49',
+            cat: 'transition',
+            row: 6,
+            col: 4,
+            descFa: 'مقاوم در برابر حرارت فوق‌العاده. در میله‌های کنترل راکتورهای هسته‌ای.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 73,
+            sym: 'Ta',
+            nameFa: 'تانتال',
+            nameEn: 'Tantalum',
+            mass: '180.95',
+            cat: 'transition',
+            row: 6,
+            col: 5,
+            descFa: 'بسیار مقاوم در برابر خوردگی. در خازن‌های الکترونیکی و ایمپلنت‌های پزشکی.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 74,
+            sym: 'W',
+            nameFa: 'تنگستن',
+            nameEn: 'Tungsten',
+            mass: '183.84',
+            cat: 'transition',
+            row: 6,
+            col: 6,
+            descFa: 'بالاترین نقطه ذوب در میان فلزات (۳۴۲۲°C). در رشته‌های لامپ و ابزار برش.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 75,
+            sym: 'Re',
+            nameFa: 'رنیوم',
+            nameEn: 'Rhenium',
+            mass: '186.21',
+            cat: 'transition',
+            row: 6,
+            col: 7,
+            descFa: 'یکی از کمیاب‌ترین فلزات. در موتور جت و توربین‌های پیشرفته هوایی کاربرد دارد.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 76,
+            sym: 'Os',
+            nameFa: 'اسمیوم',
+            nameEn: 'Osmium',
+            mass: '190.23',
+            cat: 'transition',
+            row: 6,
+            col: 8,
+            descFa: 'چگال‌ترین عنصر طبیعی جهان. آبی-نقره‌ای و بسیار سخت با بوی تند.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 77,
+            sym: 'Ir',
+            nameFa: 'ایریدیوم',
+            nameEn: 'Iridium',
+            mass: '192.22',
+            cat: 'transition',
+            row: 6,
+            col: 9,
+            descFa: 'مقاوم‌ترین فلز در برابر خوردگی. لایهٔ نازک آن در شهاب‌سنگ‌ها نشانه انقراض دایناسورهاست.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 78,
+            sym: 'Pt',
+            nameFa: 'پلاتین',
+            nameEn: 'Platinum',
+            mass: '195.08',
+            cat: 'transition',
+            row: 6,
+            col: 10,
+            descFa: 'فلزی گران‌بها و نجیب. در جواهرات لوکس، کاتالیزور خودرو و الکترودهای پزشکی.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 79,
+            sym: 'Au',
+            nameFa: 'طلا',
+            nameEn: 'Gold',
+            mass: '196.97',
+            cat: 'transition',
+            row: 6,
+            col: 11,
+            descFa: 'شاه فلزات. جاودانه، درخشان و رسانای برتر. از فراعنه تا چیپ‌های الکترونیکی.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 80,
+            sym: 'Hg',
+            nameFa: 'جیوه',
+            nameEn: 'Mercury',
+            mass: '200.59',
+            cat: 'transition',
+            row: 6,
+            col: 12,
+            descFa: 'تنها فلز مایع در دمای اتاق. در دماسنج‌ها و لامپ‌های بخار جیوه کاربرد دارد.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 81,
+            sym: 'Tl',
+            nameFa: 'تالیوم',
+            nameEn: 'Thallium',
+            mass: '204.38',
+            cat: 'post-transition',
+            row: 6,
+            col: 13,
+            descFa: 'فلزی سمی و نرم. در صنعت الکترونیک و داروهای خاص کاربرد محدود دارد.',
+            catFa: 'فلز پس‌واسطه'
+        }, {
+            num: 82,
+            sym: 'Pb',
+            nameFa: 'سرب',
+            nameEn: 'Lead',
+            mass: '207.2',
+            cat: 'post-transition',
+            row: 6,
+            col: 14,
+            descFa: 'فلزی سنگین و چکش‌خوار. در باتری خودرو و محافظ پرتوهای ایکس کاربرد دارد.',
+            catFa: 'فلز پس‌واسطه'
+        }, {
+            num: 83,
+            sym: 'Bi',
+            nameFa: 'بیسموت',
+            nameEn: 'Bismuth',
+            mass: '208.98',
+            cat: 'post-transition',
+            row: 6,
+            col: 15,
+            descFa: 'بلورهای رنگین‌کمانی خیره‌کننده. در لوازم آرایشی و فیوزهای ایمنی کاربرد دارد.',
+            catFa: 'فلز پس‌واسطه'
+        }, {
+            num: 84,
+            sym: 'Po',
+            nameFa: 'پولونیوم',
+            nameEn: 'Polonium',
+            mass: '[209]',
+            cat: 'post-transition',
+            row: 6,
+            col: 16,
+            descFa: 'عنصری رادیواکتیو که توسط ماری کوری کشف شد. در منابع حرارتی فضاپیماها.',
+            catFa: 'فلز پس‌واسطه'
+        }, {
+            num: 85,
+            sym: 'At',
+            nameFa: 'آستاتین',
+            nameEn: 'Astatine',
+            mass: '[210]',
+            cat: 'halogen',
+            row: 6,
+            col: 17,
+            descFa: 'کمیاب‌ترین عنصر طبیعی زمین. فقط چند گرم از آن در پوسته زمین وجود دارد.',
+            catFa: 'هالوژن'
+        }, {
+            num: 86,
+            sym: 'Rn',
+            nameFa: 'رادون',
+            nameEn: 'Radon',
+            mass: '[222]',
+            cat: 'noble-gas',
+            row: 6,
+            col: 18,
+            descFa: 'گازی رادیواکتیو و بی‌بو. در برخی مناطق به طور طبیعی از زمین متصاعد می‌شود.',
+            catFa: 'گاز نجیب'
+        }, {
+            num: 87,
+            sym: 'Fr',
+            nameFa: 'فرانسیم',
+            nameEn: 'Francium',
+            mass: '[223]',
+            cat: 'alkali',
+            row: 7,
+            col: 1,
+            descFa: 'کمیاب‌ترین عنصر قلیایی. ناپایدار و رادیواکتیو با نیمه‌عمر بسیار کوتاه.',
+            catFa: 'فلز قلیایی'
+        }, {
+            num: 88,
+            sym: 'Ra',
+            nameFa: 'رادیوم',
+            nameEn: 'Radium',
+            mass: '[226]',
+            cat: 'alkaline',
+            row: 7,
+            col: 2,
+            descFa: 'عنصری که توسط ماری کوری کشف شد. در گذشته در رنگ‌های شب‌تاب استفاده می‌شد.',
+            catFa: 'فلز قلیایی خاکی'
+        }, {
+            num: 89,
+            sym: 'Ac',
+            nameFa: 'آکتینیوم',
+            nameEn: 'Actinium',
+            mass: '[227]',
+            cat: 'actinide',
+            row: 9,
+            col: 3,
+            descFa: 'اولین عنصر از سری آکتینیدها. درخشش آبی کم‌رنگی در تاریکی دارد.',
+            catFa: 'آکتینید'
+        }, {
+            num: 90,
+            sym: 'Th',
+            nameFa: 'توریوم',
+            nameEn: 'Thorium',
+            mass: '232.04',
+            cat: 'actinide',
+            row: 9,
+            col: 4,
+            descFa: 'سوخت هسته‌ای آینده. فراوان‌تر از اورانیوم و با پسماند رادیواکتیو کمتر.',
+            catFa: 'آکتینید'
+        }, {
+            num: 91,
+            sym: 'Pa',
+            nameFa: 'پروتاکتینیوم',
+            nameEn: 'Protactinium',
+            mass: '231.04',
+            cat: 'actinide',
+            row: 9,
+            col: 5,
+            descFa: 'عنصری کمیاب و رادیواکتیو بین توریوم و اورانیوم در زنجیره واپاشی.',
+            catFa: 'آکتینید'
+        }, {
+            num: 92,
+            sym: 'U',
+            nameFa: 'اورانیوم',
+            nameEn: 'Uranium',
+            mass: '238.03',
+            cat: 'actinide',
+            row: 9,
+            col: 6,
+            descFa: 'سنگین‌ترین عنصر طبیعی. قلب تپندهٔ انرژی هسته‌ای و سلاح‌های اتمی.',
+            catFa: 'آکتینید'
+        }, {
+            num: 93,
+            sym: 'Np',
+            nameFa: 'نپتونیوم',
+            nameEn: 'Neptunium',
+            mass: '[237]',
+            cat: 'actinide',
+            row: 9,
+            col: 7,
+            descFa: 'اولین عنصر فرااورانیوم مصنوعی. در دستگاه‌های تشخیص نوترون کاربرد دارد.',
+            catFa: 'آکتینید'
+        }, {
+            num: 94,
+            sym: 'Pu',
+            nameFa: 'پلوتونیوم',
+            nameEn: 'Plutonium',
+            mass: '[244]',
+            cat: 'actinide',
+            row: 9,
+            col: 8,
+            descFa: 'عنصری با تاریخچه‌ای پیچیده. در بمب‌های اتمی و مأموریت‌های فضایی عمیق.',
+            catFa: 'آکتینید'
+        }, {
+            num: 95,
+            sym: 'Am',
+            nameFa: 'آمریسیم',
+            nameEn: 'Americium',
+            mass: '[243]',
+            cat: 'actinide',
+            row: 9,
+            col: 9,
+            descFa: 'در آشکارسازهای دود خانگی کاربرد دارد. عنصری مصنوعی و رادیواکتیو.',
+            catFa: 'آکتینید'
+        }, {
+            num: 96,
+            sym: 'Cm',
+            nameFa: 'کوریوم',
+            nameEn: 'Curium',
+            mass: '[247]',
+            cat: 'actinide',
+            row: 9,
+            col: 10,
+            descFa: 'به افتخار ماری کوری نام‌گذاری شد. در منابع حرارتی رادیواکتیو فضاپیماها.',
+            catFa: 'آکتینید'
+        }, {
+            num: 97,
+            sym: 'Bk',
+            nameFa: 'برکلیوم',
+            nameEn: 'Berkelium',
+            mass: '[247]',
+            cat: 'actinide',
+            row: 9,
+            col: 11,
+            descFa: 'عنصری مصنوعی که در دانشگاه برکلی کالیفرنیا کشف شد. کاربرد تحقیقاتی دارد.',
+            catFa: 'آکتینید'
+        }, {
+            num: 98,
+            sym: 'Cf',
+            nameFa: 'کالیفرنیوم',
+            nameEn: 'Californium',
+            mass: '[251]',
+            cat: 'actinide',
+            row: 9,
+            col: 12,
+            descFa: 'در راه‌اندازی راکتورهای هسته‌ای و درمان سرطان با نوترون درمانی کاربرد دارد.',
+            catFa: 'آکتینید'
+        }, {
+            num: 99,
+            sym: 'Es',
+            nameFa: 'اینشتینیوم',
+            nameEn: 'Einsteinium',
+            mass: '[252]',
+            cat: 'actinide',
+            row: 9,
+            col: 13,
+            descFa: 'به افتخار آلبرت اینشتین نام‌گذاری شد. عنصری مصنوعی و تحقیقاتی.',
+            catFa: 'آکتینید'
+        }, {
+            num: 100,
+            sym: 'Fm',
+            nameFa: 'فرمیوم',
+            nameEn: 'Fermium',
+            mass: '[257]',
+            cat: 'actinide',
+            row: 9,
+            col: 14,
+            descFa: 'به افتخار انریکو فرمی نام‌گذاری شد. در آزمایش‌های هسته‌ای کشف گردید.',
+            catFa: 'آکتینید'
+        }, {
+            num: 101,
+            sym: 'Md',
+            nameFa: 'مندلیفیوم',
+            nameEn: 'Mendelevium',
+            mass: '[258]',
+            cat: 'actinide',
+            row: 9,
+            col: 15,
+            descFa: 'به افتخار دمیتری مندلیف، خالق جدول تناوبی نام‌گذاری شده است.',
+            catFa: 'آکتینید'
+        }, {
+            num: 102,
+            sym: 'No',
+            nameFa: 'نوبلیوم',
+            nameEn: 'Nobelium',
+            mass: '[259]',
+            cat: 'actinide',
+            row: 9,
+            col: 16,
+            descFa: 'به افتخار آلفرد نوبل نام‌گذاری شد. عنصری مصنوعی با نیمه‌عمر کوتاه.',
+            catFa: 'آکتینید'
+        }, {
+            num: 103,
+            sym: 'Lr',
+            nameFa: 'لارنسیم',
+            nameEn: 'Lawrencium',
+            mass: '[262]',
+            cat: 'actinide',
+            row: 9,
+            col: 17,
+            descFa: 'آخرین عنصر سری آکتینیدها. به افتخار ارنست لارنس، مخترع سیکلوترون.',
+            catFa: 'آکتینید'
+        }, {
+            num: 104,
+            sym: 'Rf',
+            nameFa: 'رادرفوردیم',
+            nameEn: 'Rutherfordium',
+            mass: '[267]',
+            cat: 'transition',
+            row: 7,
+            col: 4,
+            descFa: 'عنصری فوق سنگین و مصنوعی. به افتخار ارنست رادرفورد نام‌گذاری شد.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 105,
+            sym: 'Db',
+            nameFa: 'دوبنیم',
+            nameEn: 'Dubnium',
+            mass: '[268]',
+            cat: 'transition',
+            row: 7,
+            col: 5,
+            descFa: 'عنصری مصنوعی که در دوبنای روسیه کشف شد. نیمه‌عمر بسیار کوتاه.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 106,
+            sym: 'Sg',
+            nameFa: 'سیبورگیم',
+            nameEn: 'Seaborgium',
+            mass: '[269]',
+            cat: 'transition',
+            row: 7,
+            col: 6,
+            descFa: 'به افتخار گلن سیبورگ، کاشف پلوتونیوم نام‌گذاری شده است.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 107,
+            sym: 'Bh',
+            nameFa: 'بوریم',
+            nameEn: 'Bohrium',
+            mass: '[270]',
+            cat: 'transition',
+            row: 7,
+            col: 7,
+            descFa: 'به افتخار نیلز بور، فیزیکدان برجسته دانمارکی نام‌گذاری شد.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 108,
+            sym: 'Hs',
+            nameFa: 'هاسیم',
+            nameEn: 'Hassium',
+            mass: '[269]',
+            cat: 'transition',
+            row: 7,
+            col: 8,
+            descFa: 'عنصری فوق سنگین که در هسن آلمان کشف شد. نیمه‌عمر بسیار کوتاه.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 109,
+            sym: 'Mt',
+            nameFa: 'مایتنریم',
+            nameEn: 'Meitnerium',
+            mass: '[278]',
+            cat: 'transition',
+            row: 7,
+            col: 9,
+            descFa: 'به افتخار لیزه مایتنر، فیزیکدان پیشگام زن اتریشی نام‌گذاری شد.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 110,
+            sym: 'Ds',
+            nameFa: 'دارمشتادیم',
+            nameEn: 'Darmstadtium',
+            mass: '[281]',
+            cat: 'transition',
+            row: 7,
+            col: 10,
+            descFa: 'در دارمشتات آلمان کشف شد. عنصری مصنوعی با نیمه‌عمر میلی‌ثانیه‌ای.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 111,
+            sym: 'Rg',
+            nameFa: 'رونتگنیوم',
+            nameEn: 'Roentgenium',
+            mass: '[282]',
+            cat: 'transition',
+            row: 7,
+            col: 11,
+            descFa: 'به افتخار ویلهلم رونتگن، کاشف اشعه ایکس نام‌گذاری شده است.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 112,
+            sym: 'Cn',
+            nameFa: 'کوپرنیسیم',
+            nameEn: 'Copernicium',
+            mass: '[285]',
+            cat: 'transition',
+            row: 7,
+            col: 12,
+            descFa: 'به افتخار نیکلاوس کوپرنیک، منجم بزرگ لهستانی نام‌گذاری شد.',
+            catFa: 'فلز واسطه'
+        }, {
+            num: 113,
+            sym: 'Nh',
+            nameFa: 'نیهونیوم',
+            nameEn: 'Nihonium',
+            mass: '[286]',
+            cat: 'post-transition',
+            row: 7,
+            col: 13,
+            descFa: 'اولین عنصری که در ژاپن کشف شد. "نیهون" به معنی ژاپن است.',
+            catFa: 'فلز پس‌واسطه'
+        }, {
+            num: 114,
+            sym: 'Fl',
+            nameFa: 'فلروویوم',
+            nameEn: 'Flerovium',
+            mass: '[289]',
+            cat: 'post-transition',
+            row: 7,
+            col: 14,
+            descFa: 'به افتخار گئورگی فلروف، فیزیکدان هسته‌ای روس نام‌گذاری شد.',
+            catFa: 'فلز پس‌واسطه'
+        }, {
+            num: 115,
+            sym: 'Mc',
+            nameFa: 'مسکوویم',
+            nameEn: 'Moscovium',
+            mass: '[290]',
+            cat: 'post-transition',
+            row: 7,
+            col: 15,
+            descFa: 'به افتخار مسکو، پایتخت روسیه نام‌گذاری شده است.',
+            catFa: 'فلز پس‌واسطه'
+        }, {
+            num: 116,
+            sym: 'Lv',
+            nameFa: 'لیورموریوم',
+            nameEn: 'Livermorium',
+            mass: '[293]',
+            cat: 'post-transition',
+            row: 7,
+            col: 16,
+            descFa: 'به افتخار آزمایشگاه ملی لارنس لیورمور در کالیفرنیا نام‌گذاری شد.',
+            catFa: 'فلز پس‌واسطه'
+        }, {
+            num: 117,
+            sym: 'Ts',
+            nameFa: 'تنسین',
+            nameEn: 'Tennessine',
+            mass: '[294]',
+            cat: 'halogen',
+            row: 7,
+            col: 17,
+            descFa: 'جدیدترین عنصر از خانواده هالوژن‌ها. به افتخار ایالت تنسی آمریکا نام‌گذاری شد.',
+            catFa: 'هالوژن'
+        }, {
+            num: 118,
+            sym: 'Og',
+            nameFa: 'اوگانسون',
+            nameEn: 'Oganesson',
+            mass: '[294]',
+            cat: 'noble-gas',
+            row: 7,
+            col: 18,
+            descFa: 'آخرین عنصر جدول تناوبی. به افتخار یوری اوگانسیان، فیزیکدان روس نام‌گذاری شد.',
+            catFa: 'گاز نجیب'
+        }];
+
+        // Build a lookup map
+        const elementMap = {};
+        elementsData.forEach(el => {
+            elementMap[`${el.row}-${el.col}`] = el;
+        });
+
+        // ============ BUILD PERIODIC TABLE GRID ============
+        const grid = document.getElementById('periodicGrid');
+        const occupiedPositions = new Set();
+        elementsData.forEach(el => {
+            occupiedPositions.add(`${el.row}-${el.col}`);
+        });
+
+        // Create all 9 rows × 18 columns
+        for (let r = 1; r <= 9; r++) {
+            for (let c = 1; c <= 18; c++) {
+                const key = `${r}-${c}`;
+                const el = elementMap[key];
+                const cell = document.createElement('div');
+                cell.classList.add('element-cell');
+
+                if (el) {
+                    cell.classList.add(`cat-${el.cat}`);
+                    cell.setAttribute('data-num', el.num);
+                    cell.setAttribute('data-sym', el.sym);
+                    cell.innerHTML = `
+                <span class="atomic-num">${el.num}</span>
+                <span class="symbol">${el.sym}</span>
+                <span class="ename">${el.nameEn}</span>
+              `;
+                    cell.title = `${el.nameFa} (${el.nameEn}) - عدد اتمی: ${el.num}`;
+                    cell.addEventListener('click', () => {
+                        const detailCard = document.getElementById(`detail-${el.num}`);
+                        if (detailCard) {
+                            detailCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            detailCard.style.boxShadow =
+                                '0 0 60px rgba(59,130,246,0.7), 0 0 120px rgba(59,130,246,0.3)';
+                            detailCard.style.borderColor = 'rgba(59,130,246,0.8)';
+                            setTimeout(() => {
+                                detailCard.style.boxShadow = '';
+                                detailCard.style.borderColor = '';
+                            }, 2000);
+                        }
+                    });
+                } else {
+                    cell.classList.add('empty-cell');
+                }
+                grid.appendChild(cell);
+            }
+        }
+
+        // ============ BUILD DETAIL CARDS ============
+        const detailsGrid = document.getElementById('detailsGrid');
+        elementsData.forEach(el => {
+            const card = document.createElement('div');
+            card.classList.add('detail-card');
+            card.id = `detail-${el.num}`;
+            card.style.setProperty('--card-glow',
+                el.cat === 'alkali' ? 'rgba(255,107,107,0.08)' :
+                el.cat === 'alkaline' ? 'rgba(255,165,80,0.08)' :
+                el.cat === 'transition' ? 'rgba(59,130,246,0.08)' :
+                el.cat === 'post-transition' ? 'rgba(80,200,180,0.08)' :
+                el.cat === 'metalloid' ? 'rgba(120,200,100,0.08)' :
+                el.cat === 'nonmetal' ? 'rgba(140,210,100,0.07)' :
+                el.cat === 'halogen' ? 'rgba(255,200,60,0.08)' :
+                el.cat === 'noble-gas' ? 'rgba(170,130,240,0.08)' :
+                el.cat === 'lanthanide' ? 'rgba(240,140,180,0.08)' :
+                'rgba(220,90,120,0.08)'
+            );
+
+            card.innerHTML = `
+            <div class="detail-card-header">
+              <div class="detail-card-symbol-big">${el.sym}</div>
+              <div class="detail-card-info">
+                <div class="detail-card-num">عدد اتمی: ${el.num}</div>
+                <div class="detail-card-name-fa">${el.nameFa}</div>
+                <div class="detail-card-name-en">${el.nameEn}</div>
+              </div>
+            </div>
+            <div class="detail-card-desc">${el.descFa}</div>
+            <div class="detail-card-meta">
+              <span>⚖️ جرم: ${el.mass}</span>
+              <span>📂 ${el.catFa}</span>
+              <span>🔢 ${el.num}</span>
+            </div>
+          `;
+            detailsGrid.appendChild(card);
+        });
+
+        // ============ INTERSECTION OBSERVER FOR SCROLL ANIMATIONS ============
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -60px 0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.detail-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // ============ BACKGROUND STARS ============
+        const bgUniverse = document.getElementById('bgUniverse');
+        for (let i = 0; i < 180; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const size = Math.random() * 2.5 + 0.5;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.setProperty('--dur', (Math.random() * 4 + 2) + 's');
+            star.style.setProperty('--delay', (Math.random() * 5) + 's');
+            star.style.opacity = Math.random() * 0.3 + 0.05;
+            bgUniverse.appendChild(star);
+        }
+
+        // Add nebula blobs
+        for (let i = 0; i < 3; i++) {
+            const nebula = document.createElement('div');
+            nebula.classList.add('nebula');
+            bgUniverse.appendChild(nebula);
+        }
+
+        // ============ FLOATING PARTICLES ============
+        const particlesContainer = document.getElementById('particlesContainer');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.setProperty('--dur', (Math.random() * 10 + 8) + 's');
+            particle.style.setProperty('--delay', (Math.random() * 10) + 's');
+            particle.style.width = (Math.random() * 3 + 1.5) + 'px';
+            particle.style.height = particle.style.width;
+            particlesContainer.appendChild(particle);
+        }
+
+        // ============ SMOOTH SCROLL FOR HERO HINT ============
+        document.querySelector('.hero-scroll-hint').addEventListener('click', () => {
+            document.getElementById('tableSection').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        console.log('%c✨ جدول تناوبی پریمیوم | POWERED BY KHORAM TV ✨',
+            'color: #60a5fa; font-size: 1.2rem; font-weight: bold;');
+        console.log('%cتمامی ۱۱۸ عنصر با موفقیت بارگذاری شدند.', 'color: #c9a030; font-size: 0.9rem;');
+        console.log('%c🎨 طراحی پریمیوم با تم آبی | اسکرول کنید تا جزئیات را ببینید',
+        'color: #b0c0d8;');
+    </script>
+</body>
+</html>
